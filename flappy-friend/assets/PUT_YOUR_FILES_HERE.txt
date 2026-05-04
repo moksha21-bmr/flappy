@@ -1,0 +1,9 @@
+Add these files to this folder:
+
+1. friend.png   → Your friend's face photo
+2. song.mp3     → Background music (plays in loop during game)
+3. gameover.mp3 → Audio played when you die / game over
+4. click.mp3    → (Optional) Button click sound
+5. flap.mp3     → (Optional) Flap/jump sound
+
+See README.md for full instructions!

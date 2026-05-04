@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flappy Friend 😂</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- INTRO PAGE -->
+  <div id="introPage" class="page active">
+    <div class="intro-bg">
+      <div class="star" style="--x:10%;--y:20%;--d:1.2s"></div>
+      <div class="star" style="--x:80%;--y:10%;--d:0.8s"></div>
+      <div class="star" style="--x:50%;--y:70%;--d:1.5s"></div>
+      <div class="star" style="--x:30%;--y:50%;--d:0.6s"></div>
+      <div class="star" style="--x:90%;--y:60%;--d:1.1s"></div>
+      <div class="star" style="--x:20%;--y:85%;--d:0.9s"></div>
+      <div class="star" style="--x:65%;--y:35%;--d:1.4s"></div>
+    </div>
+
+    <div class="intro-content">
+      <div class="wobble-emoji">😂</div>
+      <h1 class="intro-title">FLAPPY<br><span class="friend-name">FRIEND</span></h1>
+      <p class="intro-sub">Your friend's face is a bird now.<br>Good luck explaining this. 🐦💀</p>
+
+      <div class="friend-preview">
+        <div class="friend-face-wrapper">
+          <img src="assets/friend.png" alt="Friend" id="introFace" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+          <div class="face-placeholder" style="display:none">😎</div>
+          <div class="spin-ring"></div>
+        </div>
+        <p class="caption">← This goofball is the bird</p>
+      </div>
+
+      <button class="btn btn-play" onclick="goToGame()">
+        <span class="btn-icon">🚀</span> LET'S GO!
+      </button>
+      <p class="hint-text">Press <kbd>SPACE</kbd> or tap to flap!</p>
+    </div>
+  </div>
+
+  <!-- GAME PAGE -->
+  <div id="gamePage" class="page">
+    <div class="hud">
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <span id="score">0</span>
+      </div>
+      <div class="hud-buttons">
+        <button class="hud-btn" id="pauseBtn" onclick="togglePause()" title="Pause">⏸</button>
+        <button class="hud-btn" onclick="restartGame()" title="Restart">🔁</button>
+      </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-emoji">⏸️</div>
+        <h2>PAUSED</h2>
+        <p>Take a breather...<br>Your friend is waiting 😅</p>
+        <button class="btn btn-resume" onclick="togglePause()">
+          <span class="btn-icon">▶️</span> RESUME
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER PAGE -->
+  <div id="gameOverPage" class="page">
+    <div class="gameover-bg"></div>
+    <div class="gameover-content">
+      <div class="crash-emoji" id="crashEmoji">💥</div>
+      <h2 class="gameover-title">GAME OVER!</h2>
+      <p class="gameover-msg" id="gameoverMsg">Loading roast...</p>
+
+      <div class="score-display">
+        <div class="score-card">
+          <span class="sc-label">YOUR SCORE</span>
+          <span class="sc-val" id="finalScore">0</span>
+        </div>
+        <div class="score-card">
+          <span class="sc-label">BEST</span>
+          <span class="sc-val" id="bestScore">0</span>
+        </div>
+      </div>
+
+      <div class="gameover-buttons">
+        <button class="btn btn-play" onclick="restartGame()">
+          <span class="btn-icon">🔁</span> TRY AGAIN
+        </button>
+        <button class="btn btn-home" onclick="goHome()">
+          <span class="btn-icon">🏠</span> HOME
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO ELEMENTS -->
+  <audio id="bgMusic" src="assets/song.mp3" loop></audio>
+  <audio id="gameoverAudio" src="assets/gameover.mp3"></audio>
+  <audio id="clickSound" src="assets/click.mp3"></audio>
+  <audio id="flapSound" src="assets/flap.mp3"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>
